@@ -12,6 +12,14 @@ function getAll($sql){
       return $result;
 
 }
+function getRows($sql){
+      global $conn;
+      $stm = $conn ->prepare($sql);
+      $stm->execute();
+      $rel = $stm->rowCount();
+      return $rel;
+
+}
 
 //truy vấn 1 dòng dữ liệu
 function getOne($sql){
@@ -25,15 +33,7 @@ function getOne($sql){
 
 //hàm insert dữ liệu
 function insert($table, $data){
-    /*
-        $data = [
-            'name'=> 'khang',
-            'email'=> 'duykhang2403@gmail.com',
-            'phone'=> '0345625330'
-        
-        ];
-    
-    */
+
     global $conn;
 
     $keys = array_keys($data);
@@ -41,10 +41,61 @@ function insert($table, $data){
     $place = ':' . implode(',:', $keys);
 
      $sql = "INSERT INTO $table($cot) VALUES($place)";//:name -> placeholder
-    echo $sql;
-      $stm = $conn -> prepare($sql);//sql injection
-      //data cần insert
    
-       $stm -> execute($data);
+      $stm = $conn -> prepare($sql);//sql injection
+    
+      //thuc thi cau lenh
+   
+      $rel = $stm -> execute($data);
 
+}
+
+//update du lieu
+function update($table, $data, $condition = ''){
+    global $conn;
+    $update = '';
+    foreach($data as $key => $value){
+        $update .= $key . '=:' . $key . ',';
+    }
+    $update = trim($update, ',');
+   
+
+    if(!empty($condition)){
+        $sql= "UPDATE $table SET $update WHERE $condition ";
+        
+    }else{
+        $sql= "UPDATE $table SET $update ";
+    }
+
+      //chuẩn bị câu lệnh
+      $stm = $conn ->prepare($sql);
+   
+      //thực thi câu lệnh
+    
+        $stm -> execute($data);
+    
+          
+     
+}
+
+//ham xoa du lieu
+function delete($table, $condition){
+    global $conn;
+    
+    if(!empty($condition)){
+        $sql = "DELETE FROM $table WHERE $condition";
+    }else{
+        $sql = "DELETE FROM $table";
+    }
+    
+    $stm = $conn -> prepare($sql);
+
+    $stm ->execute();
+}
+
+//hàm lấy id dữ liệu mới insert
+function lastID(){
+    global $conn;
+
+    return $conn-> lastInsertID();
 }

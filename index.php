@@ -5,20 +5,19 @@
 
     require_once('config.php');
     require_once('./includes/connect.php');
-    require_once('./includes/database.php');
-$data = [
-            'name'=> 'khang',
-            'slug'=> 'khang-nhu',
-            
-        
-        ];
+    require_once('./includes/database.php'); 
+    require_once('./includes/session.php'); 
+    require_once('./includes/function.php'); 
+    require_once('./templates/layouts/index.php'); 
 
-    //$rel = getOne("SELECT * FROM course");
-    insert('course_category', $data);
-    // echo '<pre>';
-    // print_r ($rel);
-    // echo '</pre>';
-    die();
+
+
+  
+
+
+
+
+
 
 
     $module = _MODULES;
