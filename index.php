@@ -4,20 +4,19 @@
     ob_start();
 
     require_once('config.php');
+
     require_once('./includes/connect.php');
     require_once('./includes/database.php'); 
     require_once('./includes/session.php'); 
+    //Email
+    require_once('./includes/mailer/Exception.php');
+    require_once('./includes/mailer/PHPMailer.php');
+    require_once('./includes/mailer/SMTP.php');
+
     require_once('./includes/function.php'); 
-    require_once('./templates/layouts/index.php'); 
 
-
-
-  
-
-
-
-
-
+$rel = validateInt(-10);
+var_dump($rel);
 
 
     $module = _MODULES;
