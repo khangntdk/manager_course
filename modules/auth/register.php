@@ -7,11 +7,81 @@ $data=[
 ];
 layout('header-auth', $data);
 
-if(!empty($_POST))
-    $filterArr = filterData('POST');
-echo '<pre>';
-print_r($filterArr);
-echo '</pre>';
+$msg = '';
+$msg_type = '';
+if(isPost()){
+  $filter = filterData();
+    $errors=[];
+    //validate fullname
+    if(empty($filter['fullname'])){
+       $errors['fullname']['required']='Họ tên bắt buộc phải nhập';
+    }else{
+        if(strlen(trim($filter['fullname']))<5){
+            $errors['fullname']['length']='Họ tên phải lớn hơn 5 ký tự';
+    }
+    }
+
+    //validate email
+    if(empty(trim($filter['email']))){
+        $errors['email']['required']='Email bắt buộc phải nhập';
+    }else{
+        if(!validateEmail(trim($filter['email']))){
+            $errors['email']['isEmail']='Email không đúng định dạng';
+        }else{
+            $email= trim($filter['email']);
+            $checkEmail = getRows("SELECT * FROM users WHERE email = '$email'");
+            if($checkEmail>0){
+                $errors['email']['check']='Email đã tồn tại';
+            }
+        }
+    }
+
+    //validate phone
+    if(empty($filter['phone'])){
+        $errors['phone']['required']='Số điện thoại bắt buộc phải nhập';
+    }else{
+        if(!isPhone(trim($filter['phone']))){
+            $errors['phone']['isPhone']='Số điện thoại không đúng định dạng';
+        }
+    }
+
+    //validate password
+    if(empty($filter['password'])){
+        $errors['password']['required']='Mật khẩu bắt buộc phải nhập';
+    }else{
+        //maat khẩu phải lớn hơn 6 ký tự
+        if(strlen(trim($filter['password']))<6){
+            $errors['password']['check']='Mật khẩu phải ít nhất 6 ký tự';
+        }
+    }
+
+    //valadate confirm password
+    if(empty($filter['confirm_password'])){
+        $errors['confirm_password']['required']='Vui lòng nhập lại mật khẩu';
+    }else{
+        //maat khẩu phải lớn hơn 6 ký tự
+        if(trim($filter['password']) !== trim($filter['confirm_password'])){
+            $errors['confirm_password']['check']='Mật khẩu không khớp';
+        }
+    }
+  
+    if(empty($errors)){
+        //không lỗi
+        $msg='Đăng ký thành công';
+        $msg_type='success';
+    }else{
+        $msg='Dữ liệu không hợp lệ, hãy kiểm tra lại!';
+        $msg_type='danger';
+
+        setSessionFlash('errors', $errors);
+        
+    }
+    $errorsArr = getSessionFlash('errors');
+
+    
+}
+
+  
 
 ?>
 
@@ -23,6 +93,7 @@ echo '</pre>';
                     alt="Sample image">
             </div>
             <div class="col-md-8 col-lg-6 col-xl-4 offset-xl-1">
+                <?php echo getMsg($msg, $msg_type) ;?>
                 <form method="POST" action="" enctype="multipart/form-data">
                     <div class="d-flex flex-row align-items-center justify-content-center justify-content-lg-start">
                         <h2 class=" fw-normal mb-̀ me-3">Đăng ký tài khoản</h2>
@@ -37,11 +108,17 @@ echo '</pre>';
                     <!-- Name -->
                     <div data-mdb-input-init class="form-outline mb-4">
                         <input name="fullname" type="text" class="form-control form-control-lg" placeholder="Họ tên" />
-                        <!-- emai;l -->
+                        <?php  
+                           echo formError($errorsArr, 'fullname');
+                        ?>
                     </div>
+                    <!-- emai;l -->
                     <div data-mdb-input-init class="form-outline mb-4">
-                        <input name="email" type="email" class="form-control form-control-lg"
+                        <input name="email" type="text" class="form-control form-control-lg"
                             placeholder="Địa chỉ email" />
+                        <?php  
+                           echo formError($errorsArr, 'email');
+                        ?>
 
                     </div>
 
@@ -49,20 +126,26 @@ echo '</pre>';
                     <div data-mdb-input-init class="form-outline mb-4">
                         <input name="phone" type="text" class="form-control form-control-lg"
                             placeholder="Số điện thoại" />
-
+                        <?php  
+                           echo formError($errorsArr, 'phone');
+                        ?>
                     </div>
                     <!-- password -->
                     <div data-mdb-input-init class="form-outline mb-4">
                         <input name="password" type="password" class="form-control form-control-lg"
                             placeholder="Nhập mật khẩu" />
-
+                        <?php  
+                           echo formError($errorsArr, 'password');
+                        ?>
                     </div>
 
                     <!-- Password again -->
                     <div data-mdb-input-init class="form-outline mb-3">
-                        <input name="password_confirm" type="password" class="form-control form-control-lg"
+                        <input name="confirm_password" type="password" class="form-control form-control-lg"
                             placeholder="Nhập lại mật khẩu" />
-
+                        <?php  
+                           echo formError($errorsArr, 'confirm_password');
+                        ?>
                     </div>
 
 
