@@ -141,3 +141,34 @@ function validateInt($number){
     }
     return $checkNumber;
 }
+
+//validate phone
+function isPhone($phone){
+    $phoneFirt = false;
+    if($phone[0]==0){
+        $phoneFirt = true;
+        $phone = substr($phone, 1);
+    }
+
+    $checkPhone = false;
+    if(validateInt($phone)){
+        $checkPhone = true;
+    }
+
+    if($phoneFirt & $checkPhone){
+        return true;
+    }
+    return false;
+}
+
+//msg fuction
+function getMsg($msg, $type='success'){
+    echo '<div class="annouce-message alert alert-' . $type . '">';
+    echo $msg;
+    echo '</div>';
+}
+
+//hiển thị lỗi
+function formError($error, $fieldName){
+    return (!empty($error[$fieldName])) ? '<div class="error">' . reset($error[$fieldName]) . '</div>' : false;
+}
