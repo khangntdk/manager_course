@@ -47,6 +47,7 @@ function insert($table, $data){
       //thuc thi cau lenh
    
       $rel = $stm -> execute($data);
+      return $rel;
 
 }
 
@@ -72,8 +73,8 @@ function update($table, $data, $condition = ''){
    
       //thực thi câu lệnh
     
-        $stm -> execute($data);
-    
+        $rel = $stm -> execute($data);
+        return $rel;
           
      
 }
@@ -90,8 +91,9 @@ function delete($table, $condition){
     
     $stm = $conn -> prepare($sql);
 
-    $stm ->execute();
-}
+    $rel = $stm ->execute();
+    return $rel;
+    }
 
 //hàm lấy id dữ liệu mới insert
 function lastID(){
