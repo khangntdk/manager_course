@@ -7,6 +7,8 @@ $data=[
 ];
 layout('header-auth', $data);
 
+$errorsArr = [];
+$oldData = [];
 $msg = '';
 $msg_type = '';
 if(isPost()){
@@ -67,15 +69,46 @@ if(isPost()){
   
     if(empty($errors)){
         //không lỗi
-        $msg='Đăng ký thành công';
-        $msg_type='success';
+        $activeToken = sha1(uniqid().time());
+        
+        $data=[
+            'fullname' => $filter['fullname'],
+            'email' => $filter['email'],
+            'password' => password_hash($filter['password'], PASSWORD_DEFAULT),
+            'address' => $filter['address'] ?? '',
+            'active_token' => $activeToken,
+            'created_at' => date('Y:m:d H:i:s'),
+            'group_id' => 1
+            
+        ];
+        $insertStatus = insert('users', $data);
+        if($insertStatus){
+            $emailTo = $filter['email'];
+            $subject = 'Email kích hoạt tài khoản hệ thống!';
+            $content = 'Chúc mừng bạn đã đăng ký tài khoản thành công!';
+            $content .= ' Nhấn vào link bên dưới để kích hoạt tài khoản<br>';
+            $content .= _HOST_URL . '/?module=auth&action=active&token='.$activeToken . '<br>';
+            $content .= 'Cảm ơn bạn đã ủng hộ KYAN!!';
+            sendMail($emailTo, $subject, $content);
+            setSessionFlash('msg', 'Đăng ký thành công, kiểm tra email để kịch hoạt tài khoản!');
+            setSessionFlash('msg_type', 'success');
+            
+        }else{
+            setSessionFlash('msg', 'Đăng ký không thành công, vui lòng kiểm tra lại sau!');
+            setSessionFlash('msg_type', 'danger');
+        }
     }else{
-        $msg='Dữ liệu không hợp lệ, hãy kiểm tra lại!';
-        $msg_type='danger';
+            setSessionFlash('msg', 'Dữ liệu không hợp lệ, vui lòng kiểm tra lại!');
+            setSessionFlash('msg_type', 'danger');
 
+        setSessionFlash('oldData', $filter);
         setSessionFlash('errors', $errors);
         
     }
+
+    $msg= getSessionFlash('msg');
+    $msg_type= getSessionFlash('msg_type');
+    $oldData = getSessionFlash('oldData');
     $errorsArr = getSessionFlash('errors');
 
     
@@ -96,7 +129,7 @@ if(isPost()){
                 <?php echo getMsg($msg, $msg_type) ;?>
                 <form method="POST" action="" enctype="multipart/form-data">
                     <div class="d-flex flex-row align-items-center justify-content-center justify-content-lg-start">
-                        <h2 class=" fw-normal mb-̀ me-3">Đăng ký tài khoản</h2>
+                        <h2 class="fw-normal mb-4 me-3">Đăng ký tài khoản</h2>
 
                     </div>
 
@@ -107,15 +140,16 @@ if(isPost()){
                     <!--name, Email, sst, mk, nhap lai mk input -->
                     <!-- Name -->
                     <div data-mdb-input-init class="form-outline mb-4">
-                        <input name="fullname" type="text" class="form-control form-control-lg" placeholder="Họ tên" />
+                        <input name="fullname" value="<?php echo oldData($oldData,'fullname');  ?>" type="text"
+                            class="form-control form-control-lg" placeholder="Họ tên" />
                         <?php  
                            echo formError($errorsArr, 'fullname');
                         ?>
                     </div>
                     <!-- emai;l -->
                     <div data-mdb-input-init class="form-outline mb-4">
-                        <input name="email" type="text" class="form-control form-control-lg"
-                            placeholder="Địa chỉ email" />
+                        <input name="email" value="<?php echo oldData($oldData,'email');   ?>" type="text"
+                            class="form-control form-control-lg" placeholder="Địa chỉ email" />
                         <?php  
                            echo formError($errorsArr, 'email');
                         ?>
@@ -124,8 +158,8 @@ if(isPost()){
 
                     <!-- sdt -->
                     <div data-mdb-input-init class="form-outline mb-4">
-                        <input name="phone" type="text" class="form-control form-control-lg"
-                            placeholder="Số điện thoại" />
+                        <input name="phone" value="<?php echo oldData($oldData,'phone');  ?>" type="text"
+                            class="form-control form-control-lg" placeholder="Số điện thoại" />
                         <?php  
                            echo formError($errorsArr, 'phone');
                         ?>
