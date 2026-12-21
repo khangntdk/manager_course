@@ -7,10 +7,7 @@ $data=[
 ];
 layout('header-auth', $data);
 
-$errorsArr = [];
-$oldData = [];
-$msg = '';
-$msg_type = '';
+
 if(isPost()){
   $filter = filterData();
     $errors=[];
@@ -77,7 +74,7 @@ if(isPost()){
             'password' => password_hash($filter['password'], PASSWORD_DEFAULT),
             'address' => $filter['address'] ?? '',
             'active_token' => $activeToken,
-            'created_at' => date('Y:m:d H:i:s'),
+            'created_at' => date('Y-m-d H:i:s'),
             'group_id' => 1
             
         ];
@@ -126,7 +123,11 @@ if(isPost()){
                     alt="Sample image">
             </div>
             <div class="col-md-8 col-lg-6 col-xl-4 offset-xl-1">
-                <?php echo getMsg($msg, $msg_type) ;?>
+                <?php 
+                    if(!empty($msg) && !empty($msg_type)){
+                        echo getMsg($msg, $msg_type) ;
+                    }
+                ?>
                 <form method="POST" action="" enctype="multipart/form-data">
                     <div class="d-flex flex-row align-items-center justify-content-center justify-content-lg-start">
                         <h2 class="fw-normal mb-4 me-3">Đăng ký tài khoản</h2>
@@ -140,28 +141,43 @@ if(isPost()){
                     <!--name, Email, sst, mk, nhap lai mk input -->
                     <!-- Name -->
                     <div data-mdb-input-init class="form-outline mb-4">
-                        <input name="fullname" value="<?php echo oldData($oldData,'fullname');  ?>" type="text"
-                            class="form-control form-control-lg" placeholder="Họ tên" />
+                        <input name="fullname" value="<?php
+                        if(!empty($oldData)){
+                            echo oldData($oldData,'fullname');
+                        }
+                           ?>" type="text" class="form-control form-control-lg" placeholder="Họ tên" />
                         <?php  
-                           echo formError($errorsArr, 'fullname');
+                        if(!empty($errorsArr)){
+                            echo formError($errorsArr, 'fullname');
+                        }
                         ?>
                     </div>
                     <!-- emai;l -->
                     <div data-mdb-input-init class="form-outline mb-4">
-                        <input name="email" value="<?php echo oldData($oldData,'email');   ?>" type="text"
-                            class="form-control form-control-lg" placeholder="Địa chỉ email" />
+                        <input name="email" value="<?php 
+                        if(!empty($oldData)){
+                            echo oldData($oldData,'email');
+                        }
+                           ?>" type="text" class="form-control form-control-lg" placeholder="Địa chỉ email" />
                         <?php  
-                           echo formError($errorsArr, 'email');
+                        if(!empty($errorsArr)){
+                            echo formError($errorsArr, 'email');
+                        }
                         ?>
 
                     </div>
 
                     <!-- sdt -->
                     <div data-mdb-input-init class="form-outline mb-4">
-                        <input name="phone" value="<?php echo oldData($oldData,'phone');  ?>" type="text"
-                            class="form-control form-control-lg" placeholder="Số điện thoại" />
+                        <input name="phone" value="<?php 
+                        if(!empty($oldData)){
+                            echo oldData($oldData,'phone');
+                        }
+                          ?>" type="text" class="form-control form-control-lg" placeholder="Số điện thoại" />
                         <?php  
-                           echo formError($errorsArr, 'phone');
+                        if(!empty($errorsArr)){
+                            echo formError($errorsArr, 'phone');
+                        }
                         ?>
                     </div>
                     <!-- password -->
@@ -169,7 +185,9 @@ if(isPost()){
                         <input name="password" type="password" class="form-control form-control-lg"
                             placeholder="Nhập mật khẩu" />
                         <?php  
-                           echo formError($errorsArr, 'password');
+                        if(!empty($errorsArr)){
+                            echo formError($errorsArr, 'password');
+                        }
                         ?>
                     </div>
 
@@ -178,7 +196,9 @@ if(isPost()){
                         <input name="confirm_password" type="password" class="form-control form-control-lg"
                             placeholder="Nhập lại mật khẩu" />
                         <?php  
-                           echo formError($errorsArr, 'confirm_password');
+                        if(!empty($errorsArr)){
+                            echo formError($errorsArr, 'confirm_password');
+                        }
                         ?>
                     </div>
 

@@ -15,9 +15,6 @@
 
     require_once('./includes/function.php'); 
 
-$rel = validateInt(-10);
-var_dump($rel);
-
 
     $module = _MODULES;
     $action = _ACTION;

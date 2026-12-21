@@ -1,0 +1,7 @@
+PASSWORD_HASH()
+PASSWORD_VERIFY()
+
+code tính năng đăng đăng ký
+-Kiểm tra và xử lý dữ liệu đầu vào ở form đăng ký(dữ liêu sạck)
+-insert vào bảng users trong database
+-gỬI MAIL cho người dùng kích hoatk

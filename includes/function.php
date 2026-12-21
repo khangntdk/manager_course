@@ -172,3 +172,8 @@ function getMsg($msg, $type='success'){
 function formError($error, $fieldName){
     return (!empty($error[$fieldName])) ? '<div class="error">' . reset($error[$fieldName]) . '</div>' : false;
 }
+
+//hàm hiển thị lại giá trị cũ
+function oldData($oldData, $fieldName){
+    return (!empty($oldData[$fieldName])) ? $oldData[$fieldName] : null;
+}
