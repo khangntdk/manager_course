@@ -85,8 +85,11 @@ if(isPost()){
             $content = 'Chúc mừng bạn đã đăng ký tài khoản thành công!';
             $content .= ' Nhấn vào link bên dưới để kích hoạt tài khoản<br>';
             $content .= _HOST_URL . '/?module=auth&action=active&token='.$activeToken . '<br>';
-            $content .= 'Cảm ơn bạn đã ủng hộ KYAN!!';
+            $content .= 'Cảm ơn các bạn đã ủng hộ KYAN!!';
+            //gửi mail
+
             sendMail($emailTo, $subject, $content);
+            
             setSessionFlash('msg', 'Đăng ký thành công, kiểm tra email để kịch hoạt tài khoản!');
             setSessionFlash('msg_type', 'success');
             
@@ -125,7 +128,7 @@ if(isPost()){
             <div class="col-md-8 col-lg-6 col-xl-4 offset-xl-1">
                 <?php 
                     if(!empty($msg) && !empty($msg_type)){
-                        echo getMsg($msg, $msg_type) ;
+                        getMsg($msg, $msg_type) ;
                     }
                 ?>
                 <form method="POST" action="" enctype="multipart/form-data">

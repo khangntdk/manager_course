@@ -2,6 +2,10 @@
 if(!defined('_KHANG')){
     die('truy cap khong hop le');
 }
+
+if(!isLogin()){
+    redirect('?module=auth&action=login');
+}
 ?>
 
 
@@ -94,7 +98,9 @@ if(!defined('_KHANG')){
 
     <!--begin::Required Plugin(AdminLTE)-->
     <link rel="stylesheet" href="<?php echo _HOST_URL_TEMPLATES; ?>/assets/css/adminlte.css" />
-    <!--end::Required Plugin(AdminLTE)-->
+    <link rel="stylesheet" href="<?php echo _HOST_URL_TEMPLATES; ?>/assets/css/custom.css?ver=1" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
 
     <!-- jsvectormap -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/css/jsvectormap.min.css"
@@ -195,7 +201,8 @@ if(!defined('_KHANG')){
 
                             <li class="user-footer">
 
-                                <a href="#" class="btn btn-outline-danger float-end">Sign out</a>
+                                <a href="?module=auth&action=logout" class="btn btn-outline-danger float-end">Đăng
+                                    xuất</a>
                             </li>
                             <!--end::Menu Footer-->
                         </ul>

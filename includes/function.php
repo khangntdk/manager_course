@@ -41,7 +41,6 @@ try {
     $mail->Body    = $content;
 
     $mail->send();
-    echo 'Gửi thành công!';
 } catch (Exception $e) {
     echo "Gửi thất bại!!. Mailer Error: {$mail->ErrorInfo}";
 }
@@ -176,4 +175,30 @@ function formError($error, $fieldName){
 //hàm hiển thị lại giá trị cũ
 function oldData($oldData, $fieldName){
     return (!empty($oldData[$fieldName])) ? $oldData[$fieldName] : null;
+}
+
+//hàm chuyển hướng
+function redirect($path, $pathFull = false){
+    if($pathFull){
+        header("Location: $path");
+        exit();
+
+    }else{
+        $url = _HOST_URL . $path;
+        header("Location: $url");
+        exit();
+    }
+}
+
+//hàm kiểm tra đăng nhập
+function isLogin(){
+    $checkLogin = false;
+    $tokenLogin = getSession('token_login');
+    $checkToken = getOne("SELECT * FROM token_login WHERE token = '$tokenLogin'");
+    if(!empty($checkToken)){
+        $checkLogin = true;
+    }else{
+        removeSession('token_login');
+    }
+    return $checkLogin;
 }
