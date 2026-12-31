@@ -6,6 +6,22 @@ if(!defined('_KHANG')){
 if(!isLogin()){
     redirect('?module=auth&action=login');
 }
+
+//lấy thông tin user
+$token = getSession('token_login');
+if(!empty($token)){
+    $checkTokenLogin = getOne("SELECT * FROM token_login WHERE token = '$token'");
+    if(!empty($checkTokenLogin)){
+        $user_id = $checkTokenLogin['user_id'];
+        $getUserDetail = getOne("SELECT fullname, avatar FROM users WHERE id= '$user_id'");
+    if(!empty($getUserDetail)){
+     
+        $nameUser = $getUserDetail['fullname'];
+        $avatarUser = $getUserDetail['avatar'];
+    }
+}
+}
+
 ?>
 
 
@@ -176,18 +192,18 @@ if(!isLogin()){
                     <!--begin::User Menu Dropdown-->
                     <li class="nav-item dropdown user-menu">
                         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-                            <img src="./assets/img/user2-160x160.jpg" class="user-image rounded-circle shadow"
-                                alt="Alexander Pierce" />
-                            <span class="d-none d-md-inline">Alexander Pierce</span>
+                            <img src="<?php echo _HOST_URL;?><?php echo isset($avatarUser) ? $avatarUser : false; ?>"
+                                class="user-image rounded-circle shadow" alt="Alexander Pierce" />
+                            <span class="d-none d-md-inline"><?php echo isset($nameUser) ? $nameUser : false; ?></span>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
                             <!--begin::User Image-->
                             <li class="user-header text-bg-primary">
-                                <img src="./assets/img/user2-160x160.jpg" class="rounded-circle shadow"
-                                    alt="Alexander Pierce" />
+                                <img src="<?php echo _HOST_URL;?><?php echo isset($avatarUser) ? $avatarUser : false; ?>"
+                                    class="rounded-circle shadow" alt="Alexander Pierce" />
                                 <p>
-                                    Alexander Pierce - Web Developer
-                                    <small>Member since Nov. 2023</small>
+                                    <?php echo isset($nameUser) ? $nameUser : false; ?>
+
                                 </p>
                             </li>
                             <!--end::User Image-->
@@ -195,7 +211,7 @@ if(!isLogin()){
                             <!--begin::Menu Footer-->
 
                             <li class="user-footer">
-                                <a href="#" class="btn btn-outline-secondary">Profile</a>
+                                <a href="?module=users&action=profile" class="btn btn-outline-secondary">Profile</a>
 
                             </li>
 
